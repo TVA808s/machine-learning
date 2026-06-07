@@ -46,6 +46,24 @@ plt.title('Исходный граф American College Football (цвет по р
 plt.axis('off')
 plt.show()
 
+# 4.3 Визуализация распределения степеней
+plt.figure(figsize=(5, 5))
+plt.hist(degrees, bins=15, edgecolor='black', color='skyblue')
+plt.xlabel('Степень узла (количество сыгранных матчей)')
+plt.ylabel('Количество команд')
+plt.title('Распределение степеней в графе American College Football')
+plt.grid(alpha=0.3)
+plt.show()
+
+# 4.4 Статистическое описание качества данных
+print("\nСТАТИСТИЧЕСКОЕ ОПИСАНИЕ КАЧЕСТВА ДАННЫХ")
+print(f"Средняя степень: {np.mean(degrees):.4f}")
+print(f"Дисперсия (смещённая): {np.var(degrees, ddof=0):.4f}")
+print(f"Стандартное отклонение: {np.std(degrees):.4f}")
+print(f"Минимальная степень: {np.min(degrees)}")
+print(f"Максимальная степень: {np.max(degrees)}")
+print(f"Медиана степени: {np.median(degrees):.0f}")
+
 print("ВЫЯВЛЕНИЕ СООБЩЕСТВ (ПОЛНЫЙ ГРАФ)")
 
 # Louvain
@@ -312,9 +330,9 @@ print(f"  Modularity = {best_modularity:.4f}")
 print(f"  Coverage = {best_coverage:.4f}")
 print(f"  Сообществ = {best_n_clusters}")
 
-print("7. ОПТИМИЗАЦИЯ МОДЕЛЕЙ")
+print("ОПТИМИЗАЦИЯ МОДЕЛЕЙ")
 
-# 7.1 Ансамбль
+# Ансамбль
 partition_opt = community_louvain.best_partition(G, resolution=best_res, random_state=42)
 labels_louvain_opt = [partition_opt[node] for node in G.nodes()]
 
@@ -334,7 +352,7 @@ print(f"  Coverage = {coverage_ensemble:.4f}")
 print(f"  Сообществ = {n_clusters_ensemble}")
 print(f"  Размеры групп: {sorted(Counter(ensemble).values())}")
 
-# 7.2 Взвешивание рёбер
+# Взвешивание рёбер
 G_weighted = G.copy()
 for u, v in G_weighted.edges():
     common = len(set(G_weighted.neighbors(u)) & set(G_weighted.neighbors(v)))
